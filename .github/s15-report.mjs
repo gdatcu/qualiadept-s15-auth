@@ -1,10 +1,11 @@
 // Rezumatul rularii, scris ca adnotari (citite de Quick prin API).
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 const enc = (s) => s.replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A');
 const note = (title, body) => console.log(`::notice title=${title}::${enc(body.slice(0, 7000))}`);
 const read = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : `(lipseste ${f})`);
 const tail = (s, n) => s.split('\n').slice(-n).join('\n');
 const head = (s, n) => s.split('\n').slice(0, n).join('\n');
+note('diag', read('diag.txt').slice(0, 6900));
 note('versions', read('versions.txt') + '\n--- install (tail)\n' + tail(read('install.txt'), 8));
 note('hygiene', tail(read('hygiene.txt'), 60));
 note('typecheck', head(read('typecheck.txt'), 80));
@@ -35,6 +36,9 @@ for (const [tag, file, txt] of [['live', 'results.json', 'tests.txt'], ['global'
   for (const s of r.suites || []) walk(s, s.file);
   note('tests-' + tag, JSON.stringify(r.stats) + '\n' + JSON.stringify(byProject) + '\nerrors: ' + (r.errors || []).map((e) => (e.message || '').slice(0, 400)).join(' | '));
 }
+const ctx = []; const walkDir = (d) => { if (!existsSync(d)) return; for (const f of readdirSync(d)) { const p = d + '/' + f; if (statSync(p).isDirectory()) walkDir(p); else if (f === 'error-context.md') ctx.push(p); } };
+walkDir('test-results');
+ctx.slice(0, 3).forEach((p, i) => note('ctx-' + (i + 1), p + '\n' + read(p).slice(0, 5000)));
 const chunks = []; let cur = '';
 for (const f of fails) { if ((cur + f).length > 6500) { chunks.push(cur); cur = ''; } cur += f + '\n\n'; }
 if (cur) chunks.push(cur);
