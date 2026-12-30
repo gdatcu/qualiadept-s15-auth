@@ -21,10 +21,6 @@ jobs:
           { node -v; npx playwright --version; npx tsc -v; } 2>&1 | tee versions.txt
       - name: playwright install
         run: npx playwright install --with-deps
-      - name: diag (live login.html)
-        continue-on-error: true
-        run: |
-          { curl -sS -A 'Mozilla/5.0' -D - -o curl-login.html https://tasktracker.qualiadept.eu/login.html; wc -c curl-login.html; head -c 1500 curl-login.html; echo; node .github/s15-diag.mjs; } 2>&1 | tee diag.txt
       - name: check:hygiene
         continue-on-error: true
         run: set -o pipefail; npm run check:hygiene 2>&1 | tee hygiene.txt
