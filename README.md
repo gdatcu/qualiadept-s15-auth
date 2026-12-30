@@ -7,7 +7,8 @@ Login-ul rulează o singură dată, în proiectul `setup` (`tests/auth/auth.setu
 Lanțul de fixture-uri: `tracker.ts` (S14) → `auth.ts` (loginPage, cont, vizitator) → `auth-worker.ts` (o sesiune per worker).
 
 Aplicația testată: **Task Tracker v1.3** la <https://tasktracker.qualiadept.eu> (`login.html`, `cont.html`, cont demo afișat
-pe pagina de login). Copia locală identică este în `task-tracker/` (`BASE_URL=http://localhost:3000`).
+pe pagina de login). Copia locală identică este în `task-tracker/` (`BASE_URL=http://localhost:3000`), plus `serve.json`:
+oprește URL-urile scurtate ale `serve` (altfel `cont.html` ar deveni `/cont` și verificările de URL ar pica).
 
 > 🔐 `playwright/.auth/` conține cookie-uri și tokenuri: este în `.gitignore` și nu se urcă niciodată în repository.
 
