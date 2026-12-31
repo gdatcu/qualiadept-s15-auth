@@ -1,5 +1,7 @@
 # QualiAdept QA Automation Bootcamp – Sesiunea 15: Global Setup & Authentication State
 
+English version: https://github.com/gdatcu/qualiadept-s15-auth-en
+
 Repository-ul Sesiunii 15 (Modulul 6 – Arhitectură Premium & Scalabilitate): testele **pornesc deja autentificate**.
 Login-ul rulează o singură dată, în proiectul `setup` (`tests/auth/auth.setup.ts`), care salvează sesiunea cu
 `storageState` în `playwright/.auth/user.json`. Proiectele de teste depind de el (`dependencies: ['setup']`) și
